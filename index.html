@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101329">
+<title>ER BedTrack | SLU BSN 4-C5</title>
+<style>
+:root{
+ --ink:#17192e;--muted:#697089;--paper:#f5f6fb;--white:#fff;--navy:#101329;
+ --navy2:#171c3c;--line:#e7e9f1;--cyan:#55dce7;--violet:#9b83ff;
+ --pink:#ff86bd;--gold:#ffd078;--green:#20b982;--red:#e95d73;
+ --blue:#557dff;--shadow:0 18px 55px rgba(18,22,53,.10)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:1000;background:rgba(15,18,39,.94);backdrop-filter:blur(18px);color:#fff;border-bottom:1px solid rgba(255,255,255,.1)}
+.topbar-inner{max-width:1440px;margin:auto;padding:11px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.01em}
+.brand-mark{width:36px;height:36px;border-radius:12px;background:conic-gradient(from 30deg,var(--cyan),var(--violet),var(--pink),var(--gold),var(--cyan));display:grid;place-items:center;color:#111329;font-weight:950}
+.brand small{display:block;color:#aeb2ca;font-size:9px;letter-spacing:.15em;text-transform:uppercase;margin-top:2px}
+.nav-actions{display:flex;align-items:center;gap:5px}
+.nav-link{border:0;background:transparent;color:#d7d9e8;padding:9px 11px;border-radius:9px;font-size:11px;font-weight:800}
+.nav-link:hover,.nav-link.active{background:rgba(255,255,255,.12);color:white}
+.nav-cta{background:linear-gradient(100deg,var(--cyan),#b0a2ff);color:#101329;border:0;border-radius:10px;padding:10px 13px;font-size:11px;font-weight:900}
+.progress{height:3px;background:rgba(255,255,255,.08)}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink),var(--gold));transition:width .12s linear}
+main{max-width:1440px;margin:auto;padding:26px 28px 90px}
+.section-kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:900;color:#7c8199}
+.app-shell{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:visible;box-shadow:var(--shadow)}
+.app-head{padding:24px 28px 20px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.app-title{font-size:clamp(24px,3vw,34px);letter-spacing:-.045em;margin:7px 0 4px}
+.app-subtitle{font-size:13px;color:var(--muted)}
+.live-pill{display:inline-flex;align-items:center;gap:7px;background:#eafaf4;color:#13875f;padding:8px 11px;border-radius:99px;font-size:11px;font-weight:850;white-space:nowrap}
+.live-dot{width:7px;height:7px;background:#20bd86;border-radius:50%;box-shadow:0 0 0 4px #d8f6ea}
+.app-content{padding:23px 28px 30px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.stat{border:1px solid var(--line);border-radius:15px;padding:16px 18px;background:linear-gradient(145deg,#fff,#fafbff)}
+.stat-label{color:#7a8095;font-size:11px;font-weight:750}
+.stat-value{font-size:30px;font-weight:900;letter-spacing:-.04em;margin-top:5px}
+.stat-note{font-size:10px;color:#9aa0b2;margin-top:3px}
+.stat:nth-child(2) .stat-value{color:#169e70}.stat:nth-child(3) .stat-value{color:#dc5368}
+.dept-summary{margin-top:22px}.subhead{font-size:14px;font-weight:900;margin:0 0 12px}
+.dept-summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.dept-mini{border:1px solid var(--line);border-radius:13px;padding:12px 14px}
+.dept-mini strong{font-size:12px}.dept-mini .mini-count{float:right;font-size:11px;color:var(--muted);font-weight:800}
+.mini-track{height:5px;background:#edf0f5;border-radius:10px;margin-top:10px;overflow:hidden}.mini-track span{display:block;height:100%;background:linear-gradient(90deg,#36c999,#e65e74);border-radius:10px}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 14px;flex-wrap:wrap}
+.search{border:1px solid var(--line);border-radius:10px;padding:10px 13px;min-width:230px;max-width:100%;outline:none;font-size:12px;background:#fff}
+.search:focus{border-color:#8c8cff;box-shadow:0 0 0 3px #ecebff}
+.legend{display:flex;align-items:center;gap:13px;flex-wrap:wrap;font-size:10px;color:#687087;font-weight:800}
+.legend span{display:flex;align-items:center;gap:5px}.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dept-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.department{border:1px solid var(--line);border-radius:16px;padding:15px 16px;background:#fcfcff}
+.department-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.department-head h3{font-size:13px;margin:0}.department-head small{color:#8790a5;font-size:10px;font-weight:750}
+.beds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.bed{border:1px solid #dfe4ec;background:white;border-radius:11px;min-height:58px;padding:8px 5px;text-align:center;transition:transform .18s,border-color .18s,box-shadow .18s;position:relative}
+.bed:hover{transform:translateY(-2px);box-shadow:0 7px 18px #1c244014}
+.bed b{display:block;font-size:12px}.bed small{display:block;font-size:9px;color:#8b92a5;margin-top:4px}
+.bed.available{border-bottom:3px solid #28bd8a}.bed.occupied{border:1px solid #e98b98;border-bottom:3px solid #e65c70;background:#fff9fa}
+.bed.occupied small{color:#d45167}.bed .esi-tag{display:inline-block;font-size:8px;font-weight:900;border-radius:5px;padding:2px 4px;margin-top:4px;color:white}
+.esi-1{background:#7f1d1d}.esi-2{background:#dc2626}.esi-3{background:#f97316}.esi-4{background:#16a34a}.esi-5{background:#2563eb}
+.app-note{margin-top:16px;padding:12px 14px;border-radius:11px;background:#f4f5fb;color:#717991;font-size:10px;line-height:1.6}
+.app-foot{border-top:1px solid var(--line);padding:14px 28px;color:#8990a4;font-size:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pitch-intro{margin:70px 0 20px;padding:clamp(28px,5vw,60px);border-radius:26px;position:relative;overflow:hidden;background:var(--navy);color:#fff;box-shadow:var(--shadow)}
+.pitch-intro:before,.pitch-section:before{content:"";position:absolute;inset:-30%;pointer-events:none;background:radial-gradient(ellipse at 15% 20%,#3b6fff55,transparent 34%),radial-gradient(ellipse at 82% 30%,#20d6d455,transparent 30%),radial-gradient(ellipse at 65% 85%,#ad63ff44,transparent 35%),radial-gradient(ellipse at 20% 90%,#ff7fb544,transparent 28%);filter:blur(22px)}
+.pitch-intro>*{position:relative}
+.slu-lockup{display:flex;align-items:center;gap:12px;margin-bottom:38px}
+.slu-seal{width:45px;height:45px;border-radius:50%;border:1px solid #ffffff55;background:linear-gradient(135deg,#f6d477,#fff 45%,#4c66b8);display:grid;place-items:center;color:#14204c;font-weight:950;font-size:11px}
+.slu-lockup strong{display:block;font-size:12px;letter-spacing:.08em}.slu-lockup small{display:block;color:#b9c2df;font-size:10px;margin-top:3px}
+.pitch-label{font-size:10px;text-transform:uppercase;letter-spacing:.2em;color:#8fe7ed;font-weight:900}
+.pitch-intro h1{font-size:clamp(42px,7vw,86px);line-height:.96;letter-spacing:-.07em;max-width:900px;margin:16px 0}
+.prism-text{background:linear-gradient(100deg,var(--cyan),#9c94ff,var(--pink),var(--gold));background-clip:text;-webkit-background-clip:text;color:transparent}
+.pitch-intro p{max-width:720px;color:#d1d7eb;line-height:1.7;font-size:15px}
+.intro-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}.intro-meta span{border:1px solid #ffffff35;background:#ffffff0d;border-radius:99px;padding:8px 12px;font-size:10px;color:#e3e7f5;font-weight:800}
+.deck-nav{display:flex;gap:8px;overflow:auto;padding:8px 0 22px;scrollbar-width:thin}
+.deck-nav a{white-space:nowrap;text-decoration:none;border:1px solid #e3e5ee;background:#fff;color:#697089;padding:9px 12px;border-radius:99px;font-size:10px;font-weight:850;transition:.2s}
+.deck-nav a.active{background:#171a37;color:#fff;border-color:#171a37}
+.pitch-section{position:relative;overflow:hidden;isolation:isolate;border-radius:24px;margin:16px 0;background:var(--navy);color:white;padding:clamp(25px,4vw,48px);min-height:360px;box-shadow:0 14px 38px #12163112;scroll-margin-top:90px}
+.pitch-section:before{z-index:-1;opacity:.75}
+.pitch-section.light{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.pitch-section.light:before{opacity:.16}
+.slide-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
+.slide-num{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#8ee6ed;font-weight:900}
+.light .slide-num{color:#6570c9}
+.slide-chip{font-size:9px;color:#d6dbef;border:1px solid #ffffff3b;border-radius:99px;padding:7px 10px;font-weight:800}
+.light .slide-chip{color:#6d7390;border-color:#e2e5ee}
+.pitch-section h2{font-size:clamp(27px,4vw,46px);letter-spacing:-.05em;line-height:1.08;margin:0 0 13px;max-width:850px}
+.lead{font-size:clamp(14px,1.6vw,18px);line-height:1.65;color:#d6dcef;max-width:850px}
+.light .lead{color:#667089}
+.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.metric{border:1px solid #ffffff2b;background:#ffffff0d;border-radius:15px;padding:16px}
+.metric strong{display:block;font-size:clamp(26px,4vw,40px);letter-spacing:-.05em}
+.metric span{display:block;font-size:10px;color:#c5cce2;line-height:1.45;margin-top:5px}
+.light .metric{background:#f8f9fd;border-color:#e8eaf2}.light .metric span{color:#707991}
+.metric.cyan strong{color:var(--cyan)}.metric.pink strong{color:var(--pink)}.metric.gold strong{color:var(--gold)}.metric.green strong{color:#5de2b5}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:stretch;margin-top:26px}
+.panel{border:1px solid #ffffff2b;background:#ffffff0d;border-radius:17px;padding:19px}
+.light .panel{background:#f8f9fd;border-color:#e8eaf2}
+.panel h3{font-size:13px;margin:0 0 12px}.panel p,.panel li{font-size:12px;line-height:1.7;color:#d5dbee}.light .panel p,.light .panel li{color:#657089}
+.panel ul{padding-left:18px;margin:8px 0}
+.barline{display:grid;grid-template-columns:115px 1fr 45px;align-items:center;gap:9px;margin:13px 0;font-size:10px;color:#e2e6f4}
+.light .barline{color:#515b76}
+.bar{height:9px;border-radius:20px;background:#ffffff22;overflow:hidden}.light .bar{background:#e8eaf3}
+.bar i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink))}
+.callout{border-left:3px solid var(--cyan);padding:10px 14px;background:#ffffff0d;border-radius:0 10px 10px 0;color:#e1e6f6;font-size:12px;line-height:1.6;margin-top:20px}
+.light .callout{background:#f4f5fc;color:#56617d}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+.flow-card{border:1px solid #ffffff30;border-radius:14px;padding:16px;background:#ffffff0d}
+.flow-card b{font-size:11px;color:var(--cyan);display:block;margin-bottom:7px}.flow-card span{font-size:11px;color:#e1e6f4;line-height:1.5}
+.light .flow-card{border-color:#e3e6ef;background:#fafbff}.light .flow-card span{color:#657089}
+.rings{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:25px 0}
+.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;text-align:center;padding:18px;border:1px solid #ffffff4a;box-shadow:inset 0 0 30px #ffffff12}
+.ring:nth-child(1){background:#4b68ff55}.ring:nth-child(2){background:#19c9d355}.ring:nth-child(3){background:#e97ebd55}
+.ring b{font-size:17px;display:block}.ring small{font-size:10px;color:#e2e7f7;line-height:1.4}
+.budget-list{display:grid;gap:10px;margin-top:20px}
+.budget-row{display:grid;grid-template-columns:1fr 1fr 65px;gap:10px;align-items:center;font-size:11px;color:#e4e8f5}
+.budget-row .bar{height:8px}.budget-row strong{text-align:right}
+.pie{width:180px;height:180px;border-radius:50%;margin:12px auto;background:conic-gradient(var(--cyan) 0 73.7%,var(--violet) 73.7% 83.5%,var(--pink) 83.5% 90.9%,var(--gold) 90.9% 100%);position:relative}
+.pie:after{content:"₱20,350";position:absolute;inset:25%;background:#151a38;border-radius:50%;display:grid;place-items:center;color:white;font-size:16px;font-weight:900}
+.light .pie:after{background:#fff;color:#202442}
+.pie-legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:10px;color:#e3e7f4}.light .pie-legend{color:#657089}
+.pie-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.team-names{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:18px}
+.team-names span{font-size:11px;border:1px solid #ffffff2c;background:#ffffff0d;border-radius:9px;padding:9px 11px;color:#e2e7f4}
+.light .team-names span{border-color:#e7e9f1;background:#fafbff;color:#5d6680}
+.ask{font-size:clamp(38px,6vw,68px);letter-spacing:-.06em;font-weight:950;margin:14px 0;background:linear-gradient(90deg,var(--cyan),#b2a0ff,var(--pink));background-clip:text;-webkit-background-clip:text;color:transparent}
+.footer{padding:30px 8px 0;text-align:center;color:#8a90a6;font-size:10px;line-height:1.7}
+.reveal{opacity:0;transform:translateY(35px) scale(.99);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0) scale(1)}
+.esi-pop{position:fixed;z-index:2000;background:#fff;border:1px solid #e1e4ed;border-radius:13px;padding:12px;box-shadow:0 18px 55px #10132933;display:none;width:220px}
+.esi-pop strong{display:block;font-size:12px;margin:0 0 9px}
+.esi-options{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.esi-options button{border:0;border-radius:7px;color:white;padding:8px 0;font-weight:900;font-size:11px}
+.pop-actions{display:flex;gap:7px;margin-top:9px}.pop-actions button{flex:1;border:1px solid #e2e5ed;background:#f7f8fb;border-radius:7px;padding:7px;font-size:10px;font-weight:800}.pop-actions .make-free{color:#168b66}
+@media(max-width:900px){.nav-link{display:none}.stats,.dept-summary-grid{grid-template-columns:repeat(2,1fr)}.metric-grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.app-head{padding:21px}.app-content{padding:20px}.app-foot{padding:14px 20px}}
+@media(max-width:600px){main{padding:14px 12px 60px}.topbar-inner{padding:9px 13px}.brand small{font-size:8px}.app-head{padding:18px;flex-direction:column}.app-content{padding:15px}.stats{gap:8px}.stat{padding:12px}.stat-value{font-size:25px}.dept-grid{grid-template-columns:1fr}.beds{grid-template-columns:repeat(4,minmax(0,1fr))}.dept-summary-grid{gap:7px}.dept-mini{padding:10px}.search{width:100%;min-width:0}.controls{align-items:flex-start}.legend{gap:8px}.pitch-intro{margin-top:45px;padding:26px 21px}.pitch-intro h1{font-size:48px}.pitch-section{padding:24px 19px;min-height:0}.metric-grid{gap:8px}.metric{padding:12px}.metric strong{font-size:27px}.flow{grid-template-columns:1fr}.team-names{grid-template-columns:1fr}.ring{width:125px;height:125px}.budget-row{grid-template-columns:1fr 1fr 56px}.slide-top{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="topbar-inner">
+  <div class="brand"><div class="brand-mark">BT</div><div>ER BEDTRACK<small>SLU · BSN 4-C5</small></div></div>
+  <nav class="nav-actions" aria-label="Main navigation">
+   <button class="nav-link active" data-target="system">Live System</button>
+   <button class="nav-link" data-target="pitch">Investor Pitch</button>
+   <button class="nav-link" data-target="slide-problem">The Need</button>
+   <button class="nav-link" data-target="slide-ask">The Ask</button>
+   <button class="nav-cta" data-target="pitch">Explore the Pitch ↘</button>
+  </nav>
+ </div><div class="progress"><span id="scrollProgress"></span></div>
+</header>
+<main>
+<section id="system" class="app-shell reveal">
+ <div class="app-head">
+  <div><div class="section-kicker">Emergency Department · Bed visibility dashboard</div><h1 class="app-title">ER Bed Monitoring System</h1><div class="app-subtitle">A clear view of receiving-area bed availability for faster placement coordination.</div></div>
+  <div class="live-pill"><i class="live-dot"></i> DEMO INTERFACE</div>
+ </div>
+ <div class="app-content">
+  <div class="stats">
+   <div class="stat"><div class="stat-label">Total beds / rooms</div><div class="stat-value" id="totalBeds">23</div><div class="stat-note">Configured locations</div></div>
+   <div class="stat"><div class="stat-label">Available</div><div class="stat-value" id="availableBeds">23</div><div class="stat-note">Ready for placement</div></div>
+   <div class="stat"><div class="stat-label">Occupied</div><div class="stat-value" id="occupiedBeds">0</div><div class="stat-note">Currently marked occupied</div></div>
+   <div class="stat"><div class="stat-label">Occupancy rate</div><div class="stat-value" id="occupancyRate">0%</div><div class="stat-note">Occupied ÷ total beds</div></div>
+  </div>
+  <div class="dept-summary"><h2 class="subhead">Department availability summary</h2><div class="dept-summary-grid" id="deptSummary"></div></div>
+  <div class="controls">
+   <input class="search" id="bedSearch" type="search" placeholder="Search bed or department…" aria-label="Search beds">
+   <div class="legend"><span><i class="dot" style="background:#20b982"></i>Available</span><span><i class="dot" style="background:#e95d73"></i>Occupied</span><span>ESI: <b>1–5</b> (demo classification)</span></div>
+  </div>
+  <div class="dept-grid" id="bedDepartments"></div>
+  <div class="app-note"><b>Prototype notice:</b> This interface is a demonstration of the proposed bed-status page. It does not connect to MedSys or provide verified live hospital data. Do not enter patient names, case numbers, diagnoses, or other identifying information. During an actual outage, staff follow the existing physical verification and direct communication process.</div>
+ </div>
+ <div class="app-foot"><span>ER BedTrack · Bed-status visibility prototype</span><span>Saint Louis University · School of Nursing, Allied Health and Biological Sciences</span></div>
+</section>
+
+<section id="pitch" class="pitch-intro reveal">
+ <div class="slu-lockup"><div class="slu-seal">SLU</div><div><strong>SAINT LOUIS UNIVERSITY</strong><small>Baguio City, Philippines · School of Nursing, Allied Health and Biological Sciences</small></div></div>
+ <div class="pitch-label">CN 411 · Entrepreneurship in Nursing · BSN 4-C5</div>
+ <h1>ER <span class="prism-text">BedTrack.</span><br>One page. One selection.<br><span class="prism-text">Zero patient data.</span></h1>
+ <p>Making receiving-area bed availability visible to Emergency Department triage at the moment a placement decision is made.</p>
+ <div class="intro-meta"><span>5-minute investor pitch</span><span>Internal hospital venture</span><span>Pre-pilot proposal</span><span>December 2026</span></div>
+</section>
+<nav class="deck-nav" aria-label="Pitch chapters">
+ <a href="#slide-vision">01 Vision</a><a href="#slide-problem">02 The problem</a><a href="#slide-solution">03 The solution</a><a href="#slide-market">04 Market</a><a href="#slide-model">05 Model</a><a href="#slide-regulatory">06 Approvals</a><a href="#slide-proof">07 Validation</a><a href="#slide-adoption">08 Adoption</a><a href="#slide-team">09 Team</a><a href="#slide-ask">10 The ask</a>
+</nav>
+
+<section id="slide-vision" class="pitch-section reveal">
+ <div class="slide-top"><span class="slide-num">Slide 01 · Title & vision</span><span class="slide-chip">The opportunity</span></div>
+ <h2>When a bed is ready, <span class="prism-text">triage should know.</span></h2>
+ <p class="lead">ER BedTrack is a standalone, bed-status-only web page designed to make receiving-area availability visible to ED triage without adding patient information or replacing clinical documentation.</p>
+ <div class="metric-grid">
+  <div class="metric cyan"><strong>1</strong><span>simple page for bed-status visibility</span></div>
+  <div class="metric pink"><strong>1</strong><span>selection to update availability</span></div>
+  <div class="metric gold"><strong>0</strong><span>patient-identifying data stored</span></div>
+  <div class="metric green"><strong>≤5 min</strong><span>target bed-identification time</span></div>
+ </div>
+ <div class="callout">Vision: Make every receiving-area bed's availability visible to ED triage when it is needed, supporting timely, accurate, and safe patient placement.</div>
+</section>
+
+<section id="slide-problem" class="pitch-section reveal">
+ <div class="slide-top"><span class="slide-num">Slide 02 · Clinical problem & market pain</span><span class="slide-chip">Measured baseline · 2 weeks</span></div>
+ <h2>The bed is empty.<br><span class="prism-text">The patient is waiting.</span></h2>
+ <p class="lead">Across 87 observed bed-availability events, triage took a mean of 15 minutes to identify that a bed had become available. The range was 10–20 minutes.</p>
+ <div class="metric-grid">
+  <div class="metric cyan"><strong>15 min</strong><span>mean time to identify an available bed · n=87</span></div>
+  <div class="metric pink"><strong>30 + 30</strong><span>approximately 30 repeated inquiries and 30 physical checks</span></div>
+  <div class="metric gold"><strong>80%</strong><span>baseline status accuracy · 70 of 87 audited events</span></div>
+  <div class="metric green"><strong>4.23/5</strong><span>mean staff-rated need for real-time bed tracking · n=26</span></div>
+ </div>
+ <div class="split">
+  <div class="panel"><h3>What the baseline revealed</h3><ul><li>Repeated inquiries and physical bed checks consume nursing time.</li><li>Bed information in MedSys was not consistently current.</li><li>Staff described endorsement mismatches and confusion around bed changes.</li></ul></div>
+  <div class="panel"><h3>Why the minutes matter</h3><p>Bed availability is a coordination issue across triage and receiving areas. The project addresses visibility and communication, not clinical decision-making or patient assignment authority.</p><p style="font-weight:800;color:#70e3e9">A measured delay, not an assumed problem.</p></div>
+ </div>
+</section>
+
+<section id="slide-solution" class="pitch-section reveal">
+ <div class="slide-top"><span class="slide-num">Slide 03 · Value proposition & solution</span><span class="slide-chip">Small change · focused purpose</span></div>
+ <h2>A traffic light for beds.<br><span class="prism-text">Not another charting system.</span></h2>
+ <p class="lead">The nurse who physically verifies the bed selects Available or Occupied. Triage views the current status with its last-updated time.</p>
+ <div class="flow">
+  <div class="flow-card"><b>01 · VERIFY</b><span>Receiving-area nurse physically confirms the bed's status.</span></div>
+  <div class="flow-card"><b>02 · SELECT</b><span>One status selection updates the bed and records a timestamp.</span></div>
+  <div class="flow-card"><b>03 · VIEW</b><span>ED triage sees the status and last update on one page.</span></div>
+ </div>
+ <div class="split">
+  <div class="panel"><h3>Designed around the workflow</h3><ul><li>No patient names, case numbers, diagnoses, or identifiers.</li><li>MedSys remains unchanged; official documentation stays there.</li><li>A named primary updater and backup are assigned each shift.</li><li>Manual verification and direct communication remain the downtime fallback.</li></ul></div>
+  <div class="panel"><h3>What makes it different?</h3><p>Compared with manual inquiries, BedTrack provides a shared status view. Compared with the existing MedSys bed-assignment function, the proposal focuses narrowly on timestamped bed availability and does not modify the electronic record.</p></div>
+ </div>
+</section>
+
+<section id="slide-market" class="pitch-section light reveal">
+ <div class="slide-top"><span class="slide-num">Slide 04 · Addressable market</span><span class="slide-chip">TAM / SAM / SOM</span></div>
+ <h2>Start where the problem is visible.<br><span style="color:#6e67dc">Scale only when evidence supports it.</span></h2>
+ <p class="lead">The broader opportunity is emergency departments coordinating beds across units. The first implementation is deliberately limited to the Medical receiving area.</p>
+ <div class="rings">
+  <div class="ring"><div><b>TAM</b><small>Hospital EDs managing beds across receiving units</small></div></div>
+  <div class="ring"><div><b>SAM</b><small>SLU-SHMC ED · Pedia, Surgery and Medical</small></div></div>
+  <div class="ring"><div><b>SOM</b><small>Medical receiving area · two-week pilot</small></div></div>
+ </div>
+ <div class="callout">The baseline recorded 87 events in two weeks across three areas. Annualizing that pace gives approximately 2,262 events, an illustrative sizing estimate, not a market forecast.</div>
+</section>
+
+<section id="slide-model" class="pitch-section reveal">
+ <div class="slide-top"><span class="slide-num">Slide 05 · Business & value model</span><span class="slide-chip">Internal venture · no sales revenue</span></div>
+ <h2>Our return is measured in <span class="prism-text">minutes.</span></h2>
+ <p class="lead">ER BedTrack is proposed as an internal hospital improvement, not a commercial product sold to patients or other hospitals. The financial case is cost-effectiveness, not revenue.</p>
+ <div class="split">
+  <div class="panel"><h3>Projected value if the target is achieved</h3><div class="metric-grid" style="grid-template-columns:1fr 1fr;margin-top:12px"><div class="metric cyan"><strong>870</strong><span>minutes of avoided waiting across 87 events</span></div><div class="metric green"><strong>14.5 h</strong><span>equivalent time saved · projection only</span></div></div><p>At the 5-minute target, each event is identified 10 minutes sooner than the 15-minute baseline.</p></div>
+  <div class="panel"><h3>Indicative cost-effectiveness</h3><div class="metric" style="margin-top:10px"><strong>₱234</strong><span>estimated pilot cost per observed bed-availability event</span></div><div class="metric" style="margin-top:9px"><strong>₱1,403</strong><span>estimated pilot cost per projected hour of waiting avoided</span></div><p>These estimates will be recalculated using actual pilot cost and measured time savings.</p></div>
+ </div>
+ <div class="callout">The current plan does not claim a revenue stream. The party responsible for hosting, equipment, and maintenance beyond the pilot will be confirmed with the Department Head and Hospital Management.</div>
+</section>
+
+<section id="slide-regulatory" class="pitch-section light reveal">
+ <div class="slide-top"><span class="slide-num">Slide 06 · Regulatory & institutional pathway</span><span class="slide-chip">No implementation before clearance</span></div>
+ <h2>Low data exposure by design.<br><span style="color:#6e67dc">Approvals still come first.</span></h2>
+ <p class="lead">The proposal is a bed-status display, not a clinical service, patient record, billing platform, or medical-device function. These are the proponents' preliminary interpretations and require institutional confirmation.</p>
+ <div class="split">
+  <div class="panel"><h3>Preliminary scope assessment</h3><ul><li>CPOM / MSO: no clinical services or practitioners hired.</li><li>FDA: no patient data or clinical function proposed.</li><li>BIR / PhilHealth: no sales, invoices, claims, or billing.</li></ul></div>
+  <div class="panel"><h3>Required before the pilot</h3><ul><li>Written Department Head confirmation.</li><li>SLU Data Protection Office clearance or waiver.</li><li>Hospital IT and Management approval.</li><li>Any required ethics review or formal determination.</li></ul></div>
+ </div>
+ <div class="callout">All approvals are pending in the business plan. Nothing starts until the required institutional permissions are secured.</div>
+</section>
+
+<section id="slide-proof" class="pitch-section reveal">
+ <div class="slide-top"><span class="slide-num">Slide 07 · Clinical traction & validation</span><span class="slide-chip">Pre-pilot · transparent evidence</span></div>
+ <h2>We have a baseline.<br><span class="prism-text">We do not yet have pilot results.</span></h2>
+ <p class="lead">The case for testing rests on measured baseline observations and staff feedback. We will judge the pilot against predefined targets, not claim success in advance.</p>
+ <div class="split">
+  <div class="panel"><h3>Baseline evidence</h3>
+   <div class="barline"><span>Bed ID time</span><div class="bar"><i style="width:100%"></i></div><b>15 min</b></div>
+   <div class="barline"><span>Status accuracy</span><div class="bar"><i style="width:80%"></i></div><b>80%</b></div>
+   <div class="barline"><span>Update compliance</span><div class="bar"><i style="width:94.25%"></i></div><b>94.25%</b></div>
+   <p>Update compliance within five minutes: 82 of 87 events.</p>
+  </div>
+  <div class="panel"><h3>Two-week Medical pilot targets</h3><ul><li>Mean bed-identification time: 5 minutes or less.</li><li>Status accuracy: at least 90%.</li><li>Maintain update compliance at 94.25% baseline or better.</li><li>Measurable reduction in inquiries and physical checks.</li><li>Zero double-decking per month.</li></ul></div>
+ </div>
+ <div class="callout">Important limitation: the baseline pooled three receiving areas, while the initial pilot is Medical only. Results will be interpreted descriptively and not treated as a direct area-specific comparison.</div>
+</section>
+
+<section id="slide-adoption" class="pitch-section light reveal">
+ <div class="slide-top"><span class="slide-num">Slide 08 · Marketing, go-to-market & adoption</span><span class="slide-chip">Internal adoption</span></div>
+ <h2>Staff will use it only if it <span style="color:#6e67dc">saves more effort than it adds.</span></h2>
+ <p class="lead">For an internal venture, adoption means stakeholder buy-in and consistent use in the real workflow.</p>
+ <div class="flow">
+  <div class="flow-card"><b>DOUBLE ENTRY</b><span>No patient data; one status selection; MedSys left unchanged.</span></div>
+  <div class="flow-card"><b>FORGOTTEN UPDATES</b><span>Named primary updater, shift backup, and reminders.</span></div>
+  <div class="flow-card"><b>STALE STATUS</b><span>Visible last-updated time on every bed.</span></div>
+  <div class="flow-card"><b>DOWNTIME</b><span>Return to physical bed verification and direct communication.</span></div>
+  <div class="flow-card"><b>STAFF FEEDBACK</b><span>Brief pre-pilot interviews and post-pilot feedback form.</span></div>
+  <div class="flow-card"><b>GO / NO-GO</b><span>Revise if burden reaches 3/5 or update time exceeds about 60 seconds.</span></div>
+ </div>
+</section>
+
+<section id="slide-team" class="pitch-section reveal">
+ <div class="slide-top"><span class="slide-num">Slide 09 · Interprofessional team</span><span class="slide-chip">Designed for handover</span></div>
+ <h2>Built by nurses.<br><span class="prism-text">Designed with the people who will use it.</span></h2>
+ <p class="lead">BSN 4-C5 proposes an operational model that can remain with the institution beyond the students' clinical training.</p>
+ <div class="split">
+  <div class="panel"><h3>Project team · BSN 4-C5</h3><div class="team-names">
+   <span>Anna Dominique L. Abas</span><span>Niña Kristine B. Aguilar</span><span>Dhana Christabel P. Aspilan</span><span>Jermikelle R. Beltran</span><span>Justin Miguel S. Castro</span><span>Regina Paula V. Coloma</span><span>Ronan Gabriel R. Dumaual</span><span>Aldana Morelle J. Heyrosa</span><span>Janan Atasha B. Lachica</span><span>Krystel Zarrie C. Romero</span>
+  </div></div>
+  <div class="panel"><h3>Proposed institutional partners</h3><ul><li>Department Head and Nursing Associate Dean.</li><li>ED Head Nurse as proposed operational owner.</li><li>SLU IT for technical assistance and institutional hosting.</li><li>SLU Data Protection Office and Hospital Management.</li><li>Software developer for configuration and support.</li></ul><p>Hosting through institutional Google Workspace supports transfer to designated hospital personnel after the proponents graduate.</p></div>
+ </div>
+</section>
+
+<section id="slide-ask" class="pitch-section reveal">
+ <div class="slide-top"><span class="slide-num">Slide 10 · The ask & financial projections</span><span class="slide-chip">Two-week Medical pilot</span></div>
+ <h2>Give us two weeks to test a better handoff.</h2>
+ <div class="ask">₱20,350</div>
+ <p class="lead">The requested working budget for a two-week pilot in the Medical receiving area. Figures are estimates and require validation against the developer's quotation and institutional approvals.</p>
+ <div class="split">
+  <div class="panel"><h3>Itemized pilot budget</h3>
+   <div class="budget-list">
+    <div class="budget-row"><span>System configuration</span><div class="bar"><i style="width:100%"></i></div><strong>₱15,000</strong></div>
+    <div class="budget-row"><span>Orientation materials</span><div class="bar"><i style="width:13.33%"></i></div><strong>₱2,000</strong></div>
+    <div class="budget-row"><span>Observation / data tools</span><div class="bar"><i style="width:10%"></i></div><strong>₱1,500</strong></div>
+    <div class="budget-row"><span>Contingency · 10%</span><div class="bar"><i style="width:12.33%"></i></div><strong>₱1,850</strong></div>
+    <div class="budget-row"><span>Hosting / access</span><div class="bar"><i style="width:0%"></i></div><strong>₱0</strong></div>
+   </div>
+  </div>
+  <div class="panel"><h3>Budget composition</h3><div class="pie"></div><div class="pie-legend"><span><i style="background:var(--cyan)"></i>System 73.7%</span><span><i style="background:var(--violet)"></i>Orientation 9.8%</span><span><i style="background:var(--pink)"></i>Data tools 7.4%</span><span><i style="background:var(--gold)"></i>Contingency 9.1%</span></div></div>
+ </div>
+ <div class="callout">Three-year working projection: approximately ₱44,000 in total (Year 1 ₱20,350; Year 2 ₱13,200; Year 3 ₱10,450). This assumes expansion and handover and must be validated; it is not a confirmed quote or guaranteed saving.</div>
+ <div class="callout" style="border-color:var(--pink);margin-top:12px">Our pilot is designed to be able to fail: a mean staff-rated burden of 3/5 or higher, or a median update time longer than today's approximately 60 seconds, signals that the workflow needs revision.</div>
+ <h2 style="margin-top:30px">The problem: fifteen minutes of not knowing.<br><span class="prism-text">The fix: one page, one selection, zero patient data.</span></h2>
+ <p class="lead">The ask: ₱20,350 to find out whether we can give nurses those minutes back.</p>
+ <div class="callout">“Think of the nurse waiting on a bed.”</div>
+ <p style="font-weight:900;margin-top:20px">ER BedTrack · BSN 4-C5 · Saint Louis University</p>
+</section>
+
+<div class="footer">ER BedTrack is a student-developed proposal and prototype. It is not an approved hospital information system and does not represent live SLU-SHMC bed availability. All pilot activity is subject to institutional approval.<br>Saint Louis University · Baguio City, Philippines</div>
+</main>
+
+<div class="esi-pop" id="esiPopover" role="dialog" aria-label="Bed status controls">
+ <strong id="popoverTitle">Select ESI level</strong>
+ <div class="esi-options">
+  <button class="esi-1" data-esi="1">1</button><button class="esi-2" data-esi="2">2</button><button class="esi-3" data-esi="3">3</button><button class="esi-4" data-esi="4">4</button><button class="esi-5" data-esi="5">5</button>
+ </div>
+ <div class="pop-actions"><button class="make-free" id="makeAvailable">Make available</button><button id="closePopover">Close</button></div>
+</div>
+<script>
+const departments=[
+ {name:"Medicine",beds:Array.from({length:9},(_,i)=>`M${i+1}`)},
+ {name:"Surgery",beds:Array.from({length:4},(_,i)=>`S${i+1}`)},
+ {name:"Pediatric",beds:Array.from({length:4},(_,i)=>`P${i+1}`)},
+ {name:"Isolation",beds:["I1"]},
+ {name:"Observation",beds:["O1","O2","O3"]},
+ {name:"Minor OR",beds:["OR1"]},
+ {name:"Decontamination",beds:["D1"]}
+];
+const state={};departments.forEach(d=>d.beds.forEach(id=>state[id]={occupied:false,esi:null,updated:Date.now()}));
+const total=departments.reduce((n,d)=>n+d.beds.length,0);
+let selectedBed=null;
+const $=s=>document.querySelector(s);
+function render(){
+ const entries=Object.entries(state),occupied=entries.filter(([,v])=>v.occupied).length,available=total-occupied;
+ $("#totalBeds").textContent=total;$("#availableBeds").textContent=available;$("#occupiedBeds").textContent=occupied;$("#occupancyRate").textContent=Math.round(occupied/total*100)+"%";
+ $("#deptSummary").innerHTML=departments.map(d=>{const o=d.beds.filter(id=>state[id].occupied).length,a=d.beds.length-o;return `<div class="dept-mini"><strong>${d.name}</strong><span class="mini-count">${a} / ${d.beds.length} available</span><div class="mini-track"><span style="width:${o/d.beds.length*100}%"></span></div></div>`}).join("");
+ const query=$("#bedSearch").value.trim().toLowerCase();
+ $("#bedDepartments").innerHTML=departments.map(d=>{
+  const beds=d.beds.filter(id=>(id+" "+d.name).toLowerCase().includes(query));
+  if(!beds.length)return "";
+  return `<section class="department"><div class="department-head"><h3>${d.name}</h3><small>${d.beds.filter(id=>state[id].occupied).length} occupied · ${d.beds.length} total</small></div><div class="beds">${beds.map(id=>{const v=state[id],time=new Date(v.updated).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});return `<button class="bed ${v.occupied?"occupied":"available"}" data-bed="${id}" aria-label="${id}, ${v.occupied?"occupied":"available"}. Click to update."><b>${id}</b><small>${v.occupied?"Occupied":"Available"} · ${time}</small>${v.esi?`<span class="esi-tag esi-${v.esi}">ESI ${v.esi}</span>`:""}</button>`}).join("")}</div></section>`;
+ }).join("");
+ document.querySelectorAll(".bed").forEach(btn=>btn.addEventListener("click",()=>openBed(btn.dataset.bed,btn)));
+}
+function openBed(id,el){
+ selectedBed=id;const v=state[id];
+ if(!v.occupied){v.occupied=true;v.updated=Date.now();render();}
+ $("#popoverTitle").textContent=id+" · Select ESI level";
+ const pop=$("#esiPopover");pop.style.display="block";
+ const target=document.querySelector(`[data-bed="${id}"]`);const r=(target||el).getBoundingClientRect();
+ const w=220,h=120;let left=Math.min(Math.max(10,r.left+(r.width-w)/2),window.innerWidth-w-10);
+ let top=r.bottom+h+12<window.innerHeight?r.bottom+8:Math.max(10,r.top-h-8);
+ pop.style.left=left+"px";pop.style.top=top+"px";
+}
+document.querySelectorAll("[data-esi]").forEach(b=>b.addEventListener("click",()=>{if(!selectedBed)return;state[selectedBed].esi=b.dataset.esi;state[selectedBed].updated=Date.now();closePop();render()}));
+$("#makeAvailable").addEventListener("click",()=>{if(!selectedBed)return;state[selectedBed]={occupied:false,esi:null,updated:Date.now()};closePop();render()});
+$("#closePopover").addEventListener("click",closePop);
+function closePop(){ $("#esiPopover").style.display="none";selectedBed=null }
+document.addEventListener("click",e=>{if(!e.target.closest("#esiPopover")&&!e.target.closest(".bed"))closePop()});
+window.addEventListener("resize",closePop);window.addEventListener("scroll",()=>{if($("#esiPopover").style.display==="block")closePop()},{passive:true});
+$("#bedSearch").addEventListener("input",render);
+render();
+
+const observer=new IntersectionObserver(items=>items.forEach(item=>{if(item.isIntersecting){item.target.classList.add("visible");observer.unobserve(item.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+const sections=[...document.querySelectorAll("#system,#pitch,#slide-vision,#slide-problem,#slide-solution,#slide-market,#slide-model,#slide-regulatory,#slide-proof,#slide-adoption,#slide-team,#slide-ask")];
+function updateScroll(){
+ const max=document.documentElement.scrollHeight-innerHeight;
+ $("#scrollProgress").style.width=(max>0?scrollY/max*100:0)+"%";
+ let current=sections[0].id;
+ sections.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.42)current=s.id});
+ document.querySelectorAll("[data-target]").forEach(b=>b.classList.toggle("active",b.dataset.target===current));
+ document.querySelectorAll(".deck-nav a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+current));
+}
+window.addEventListener("scroll",updateScroll,{passive:true});updateScroll();
+document.querySelectorAll("[data-target]").forEach(b=>b.addEventListener("click",()=>document.getElementById(b.dataset.target)?.scrollIntoView({behavior:"smooth",block:"start"})));
+</script>
+</body>
+</html>
