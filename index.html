@@ -75,7 +75,7 @@ h3{font-size:clamp(20px,2vw,28px);letter-spacing:-.035em;margin-bottom:10px}
 .phone-stats b{display:block;font-size:19px}.phone-stats span{font-size:8px;color:#6c8290}
 .bed-list{margin-top:16px;display:grid;gap:8px}
 .bed{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;background:white;border:1px solid #e1eaee;border-radius:10px;font-size:10px}
-.bed em{font-style:normal;color:#087f7a;font-weight:800}.bed .busy{color:#d94b4b}
+.bed em{font-style:normal;color:#087f91;font-weight:800}.bed .busy{color:#d94b4b}
 .float-tag{position:absolute;z-index:3;padding:13px 17px;border-radius:13px;background:#fff;color:#173448;box-shadow:0 15px 35px rgba(0,0,0,.18);font-size:11px;font-weight:750}
 .float-tag.a{right:2%;top:18%;transform:rotate(5deg)}.float-tag.b{left:1%;bottom:17%;transform:rotate(-4deg);background:#0b3348;color:#fff}
 .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
@@ -117,7 +117,7 @@ h3{font-size:clamp(20px,2vw,28px);letter-spacing:-.035em;margin-bottom:10px}
 .bed-tile{border:1px solid #d8e3e8;border-radius:12px;background:#fff;padding:12px 10px;min-height:85px;text-align:left;cursor:pointer;transition:.25s;position:relative}
 .bed-tile:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(13,52,73,.1)}
 .bed-tile strong{display:block;font-size:13px}.bed-tile small{font-size:9px;color:#738795}
-.bed-tile.available:after{content:"AVAILABLE";display:block;margin-top:12px;font-size:8px;font-weight:800;letter-spacing:.08em;color:#07857d}
+.bed-tile.available:after{content:"AVAILABLE";display:block;margin-top:12px;font-size:8px;font-weight:800;letter-spacing:.08em;color:#087f91}
 .bed-tile.occupied{background:#fff4f2;border-color:#f2c5bf}.bed-tile.occupied:after{content:"OCCUPIED";display:block;margin-top:12px;font-size:8px;font-weight:800;letter-spacing:.08em;color:#cf4d43}
 .dash-tools{display:flex;gap:9px;align-items:center;margin-top:15px}
 .dash-tools input{border:1px solid #d7e2e8;border-radius:9px;padding:10px 12px;min-width:220px}
@@ -229,6 +229,58 @@ body{font-size:16px;line-height:1.55}
 .projection-table th:first-child,.projection-table td:first-child{text-align:left}
 .projection-table th{color:#73ded9;font-size:9px}
 .projection-table .total td{font-weight:800;color:#fff}
+
+
+/* Readability and contrast refinement */
+:root{--ink:#10283b;--muted:#42596b;--teal:#00a6a0;--cyan:#159fbd;--red:#c62828;--amber:#a96500}
+.topbar{background:rgba(4,19,32,.97)}
+.brand{font-size:14px;letter-spacing:.08em}
+.nav{font-size:13px;gap:clamp(10px,1.6vw,22px)}
+.kicker{font-size:12px;letter-spacing:.16em;color:#48e3dc}
+h1{font-size:clamp(58px,7.4vw,108px)}
+h2{font-size:clamp(42px,5vw,68px)}
+h3{font-size:clamp(22px,2vw,30px)}
+.lead{font-size:clamp(18px,1.7vw,23px);line-height:1.58;max-width:760px}
+.small{font-size:14px;line-height:1.6;color:inherit}
+.slide-inner{padding-left:clamp(28px,6vw,88px);padding-right:clamp(28px,6vw,88px)}
+.slide{height:auto;min-height:100svh}
+.slide-inner{min-height:100svh;height:auto;padding-top:105px;padding-bottom:72px}
+.dark .accent,.dark2 .accent,.hero .accent{color:#48e3dc}.light .accent{color:#007f91}.light .kicker{color:#007f91}
+.light .small{color:#40576a}
+.unit-section{margin:15px 0 20px}
+.unit-heading{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;color:#14283a;font-size:18px}
+.unit-heading span{font-size:13px;color:#53677a}
+.unit-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.department-summary{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin-top:16px}
+.department-card{background:#fff;border:1px solid #d5dce5;border-radius:12px;padding:12px;color:#14283a}
+.department-card>strong{font-size:14px;display:block;margin-bottom:9px}
+.department-card div{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:#5b6e80}
+.department-card b{display:block;color:#14283a;font-size:16px;margin-top:3px}
+.esi-legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid #d5dce5;border-radius:12px;padding:12px 16px;margin-top:14px;color:#24384a;font-size:13px}
+.esi-legend span{display:flex;align-items:center;gap:7px}
+.esi-dot{width:13px;height:13px;border-radius:50%;display:inline-block}
+.esi1{background:#7f1024}.esi2{background:#d71932}.esi3{background:#f07819}.esi4{background:#20b65a}.esi5{background:#3269e8}
+.board{display:block;margin-top:10px}
+.bed-tile{min-height:118px;padding:15px;border:1.5px solid #cbd3dd;border-radius:13px;box-shadow:0 1px 2px rgba(16,40,59,.05)}
+.bed-tile strong{font-size:20px;color:#111f30;margin-bottom:12px}
+.bed-tile .status-pill{display:inline-block;padding:6px 10px;border-radius:6px;background:#e5f7f8;color:#087f91;font-size:12px;font-weight:850;letter-spacing:.04em}
+.bed-tile.occupied{background:#fff;border-color:#df7b7b}
+.bed-tile.occupied .status-pill{background:#ffeded;color:#b42318}
+.bed-tile .tile-esi{display:block;margin-top:10px;font-size:12px;color:#53677a;font-weight:700}
+.bed-tile .tile-esi:not(.none){color:#fff;width:max-content;padding:3px 8px;border-radius:5px}
+.dash-tools input{font-size:16px;padding:13px 15px;min-width:min(420px,100%);color:#10283b}
+.dash-tools input::placeholder{color:#53677a}
+.dash-tools button{font-size:14px;padding:12px 16px}
+.stat-chip{font-size:12px;color:#42596b;padding:12px 15px}
+.stat-chip b{font-size:23px;color:#10283b}
+.modal{font-size:16px}.modal p{font-size:15px;color:#42596b}
+.modal button{font-size:14px;padding:12px 15px}
+.esi-picker{margin-top:18px;color:#20364a}.esi-picker strong{font-size:14px}
+.esi button{background:#e8eef5;color:#24384a;width:42px;height:42px}
+.esi button[data-esi="1"]{background:#7f1024;color:white}.esi button[data-esi="2"]{background:#d71932;color:white}.esi button[data-esi="3"]{background:#f07819;color:white}.esi button[data-esi="4"]{background:#20b65a;color:white}.esi button[data-esi="5"]{background:#3269e8;color:white}
+.esi button.chosen{outline:3px solid #10283b;outline-offset:2px}
+@media(max-width:900px){.department-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-top{display:block}.dash-summary{margin-top:15px}}
+@media(max-width:560px){.nav{display:none}.slide-inner{padding-top:90px}.unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.department-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-tools{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -454,36 +506,59 @@ body{font-size:16px;line-height:1.55}
 <div class="footer-note">THE PROBLEM: 15 MINUTES OF NOT KNOWING • THE FIX: ONE PAGE, ONE SELECTION, ZERO PATIENT DATA</div>
 </div><div class="slide-no">10 / 10</div>
 </section>
-<section class="slide dash" id="dashboard">
+<section class="slide light dash" id="dashboard">
 <div class="slide-inner">
-<div class="dash-top reveal"><div><div class="kicker">Optional appendix • Interactive prototype</div><h2>Explore the<br/><span class="accent">live bed board.</span></h2><p class="small">Illustrative prototype only. Select a sample bed to switch between Available and Occupied; no real hospital data is connected.</p></div>
-<div class="dash-summary"><div class="stat-chip"><b id="totalCount">6</b>Total beds</div><div class="stat-chip"><b id="availableCount">6</b>Available</div><div class="stat-chip"><b id="occupiedCount">0</b>Occupied</div></div>
-</div>
-<div class="dash-tools reveal delay"><input aria-label="Search beds" id="bedSearch" placeholder="Search bed or unit..."/><button id="resetBeds">Reset demo</button><span class="small">Tap any bed to update</span></div>
+<div class="dash-top reveal"><div><div class="kicker">Appendix • Product interface preview</div><h2>Our actual<br/><span class="accent">ER bed board.</span></h2><p class="lead">The working ER Bed Monitoring System organizes rooms by department, summarizes availability, and lets authorized staff update a room's status and ESI selection.</p></div>
+<div class="dash-summary"><div class="stat-chip"><b id="totalCount">23</b>Total rooms</div><div class="stat-chip"><b id="availableCount">23</b>Available</div><div class="stat-chip"><b id="occupiedCount">0</b>Occupied</div></div></div>
+<div class="dash-tools reveal delay"><input aria-label="Search beds" id="bedSearch" placeholder="Search bed or department..."/><button id="resetBeds">Reset preview</button><span class="small">Select a room to update its sample status / ESI</span></div>
+<div class="department-summary reveal delay2" id="departmentSummary"></div>
+<div class="esi-legend reveal"><strong>ESI:</strong><span><i class="esi-dot esi1"></i>ESI 1</span><span><i class="esi-dot esi2"></i>ESI 2</span><span><i class="esi-dot esi3"></i>ESI 3</span><span><i class="esi-dot esi4"></i>ESI 4</span><span><i class="esi-dot esi5"></i>ESI 5</span></div>
 <div class="board reveal delay2" id="board"></div>
-<p class="small" style="margin-top:14px">Illustrative demonstration only: these sample bed labels and statuses are not actual SLU-SHMC bed data. No patient identifiers, bed statuss, clinical decision support, live MedSys integration, or cross-device synchronization. Use existing manual verification and direct communication in real operations.</p>
-</div><div class="slide-no">APPENDIX • LIVE DEMO</div>
-</section>
-<div id="bedModal"><div class="modal"><h3 id="modalTitle">Bed M1</h3><p id="modalText">Choose a sample status for this demonstration bed.</p><div class="modal-actions"><button id="makeOccupied">Mark occupied</button><button id="makeAvailable">Mark available</button><button class="secondary" id="closeModal">Close</button></div></div></div>
+<p class="small" style="margin-top:14px">Interface preview based on the supplied screen recording. The 23-room arrangement mirrors the recording; statuses and ESI selections here are resettable sample values, not a live connection to the hospital system. Patient identifiers are not displayed. Clinical documentation remains in MedSys, and staff must follow the approved workflow and manual verification process.</p>
+</div><div class="slide-no">APPENDIX • PRODUCT PREVIEW</div></section>
+<div id="bedModal"><div class="modal"><h3 id="modalTitle">Room M1</h3><p id="modalText">Choose a sample room status and ESI level.</p><div class="modal-actions"><button id="makeAvailable">Available</button><button id="makeOccupied">Occupied</button></div><div class="esi-picker"><strong>ESI selection</strong><div class="esi" id="esiChoices"><button data-esi="1">1</button><button data-esi="2">2</button><button data-esi="3">3</button><button data-esi="4">4</button><button data-esi="5">5</button><button data-esi="">Clear</button></div></div><div class="modal-actions"><button class="secondary" id="closeModal">Close</button></div></div></div>
 <script>
-const units=[["Medical",["A","B","C","D","E","F"]]];
-let beds={};units.forEach(([unit,ids])=>ids.forEach(id=>beds[id]={unit,status:"available"}));
+const units=[
+ ["Medicine",["M1","M2","M3","M4","M5","M6","M7","M8","M9"]],
+ ["Surgery",["S1","S2","S3","S4"]],
+ ["Pediatric",["P1","P2","P3","P4"]],
+ ["Isolation",["I1"]],
+ ["Observation",["O1","O2","O3"]],
+ ["Minor OR",["OR1"]],
+ ["Decontamination",["D1"]]
+];
+let beds={};units.forEach(([unit,ids])=>ids.forEach(id=>beds[id]={unit,status:"available",esi:""}));
 let selected=null;
 const board=document.getElementById("board"), modal=document.getElementById("bedModal");
+const esiColors={1:"#7f1024",2:"#d71932",3:"#f07819",4:"#20b65a",5:"#3269e8"};
 function renderBeds(){
  const q=(document.getElementById("bedSearch").value||"").toLowerCase();board.innerHTML="";
- units.forEach(([unit,ids])=>ids.forEach(id=>{const b=beds[id];if(!(`${id} ${unit}`.toLowerCase().includes(q)))return;
- const el=document.createElement("button");el.className=`bed-tile ${b.status}`;el.innerHTML=`<strong>Sample bed ${id}</strong><small>${unit} • illustrative</small>`;el.onclick=()=>openBed(id);board.appendChild(el)}));
+ units.forEach(([unit,ids])=>{
+  const visible=ids.filter(id=>`${id} ${unit}`.toLowerCase().includes(q));if(!visible.length)return;
+  const section=document.createElement("div");section.className="unit-section";
+  section.innerHTML=`<div class="unit-heading"><strong>${unit}</strong><span>${ids.length} rooms</span></div>`;
+  const grid=document.createElement("div");grid.className="unit-grid";
+  visible.forEach(id=>{const b=beds[id],el=document.createElement("button");el.className=`bed-tile ${b.status}`;
+   const esi=b.esi?`<span class="tile-esi" style="background:${esiColors[b.esi]}">ESI ${b.esi}</span>`:"<span class='tile-esi none'>No ESI selected</span>";
+   el.innerHTML=`<strong>${id}</strong><span class="status-pill">${b.status==="available"?"AVAILABLE":"OCCUPIED"}</span>${esi}`;
+   el.onclick=()=>openBed(id);grid.appendChild(el);
+  });section.appendChild(grid);board.appendChild(section);
+ });
  const all=Object.values(beds),occ=all.filter(b=>b.status==="occupied").length;
  document.getElementById("totalCount").textContent=all.length;document.getElementById("occupiedCount").textContent=occ;document.getElementById("availableCount").textContent=all.length-occ;
+ const sum=document.getElementById("departmentSummary");sum.innerHTML="";
+ units.forEach(([unit,ids])=>{const occUnit=ids.filter(id=>beds[id].status==="occupied").length,card=document.createElement("div");card.className="department-card";
+ card.innerHTML=`<strong>${unit}</strong><div><span>Available <b>${ids.length-occUnit}</b></span><span>Occupied <b>${occUnit}</b></span><span>Total <b>${ids.length}</b></span></div>`;sum.appendChild(card);});
 }
-function openBed(id){selected=id;const b=beds[id];document.getElementById("modalTitle").textContent=`Sample bed ${id}`;document.getElementById("modalText").textContent=`Current sample status: ${b.status}. Choose a status for this demonstration.`;modal.style.display="grid";document.getElementById("makeAvailable").style.display=b.status==="occupied"?"inline-block":"none";document.getElementById("makeOccupied").style.display=b.status==="available"?"inline-block":"none";}
-document.getElementById("closeModal").onclick=()=>modal.style.display="none";
-document.getElementById("makeAvailable").onclick=()=>{if(selected){beds[selected].status="available";modal.style.display="none";renderBeds()}};
-document.getElementById("makeOccupied").onclick=()=>{if(selected){beds[selected].status="occupied";modal.style.display="none";renderBeds()}};
-document.getElementById("resetBeds").onclick=()=>{Object.values(beds).forEach(b=>b.status="available");renderBeds()};
-document.getElementById("bedSearch").addEventListener("input",renderBeds);
-renderBeds();
+function openBed(id){selected=id;const b=beds[id];modal.style.display="grid";document.getElementById("modalTitle").textContent=`${id} • ${b.unit}`;document.getElementById("modalText").textContent=`Current sample status: ${b.status.toUpperCase()}. Choose a status or ESI level.`;
+ document.querySelectorAll("#esiChoices button").forEach(btn=>btn.classList.toggle("chosen",btn.dataset.esi===b.esi));}
+function closeModal(){modal.style.display="none";selected=null;}
+closeModalBtn=document.getElementById("closeModal");closeModalBtn.onclick=closeModal;
+document.getElementById("makeAvailable").onclick=()=>{if(selected){beds[selected].status="available";renderBeds();closeModal();}};
+document.getElementById("makeOccupied").onclick=()=>{if(selected){beds[selected].status="occupied";renderBeds();closeModal();}};
+document.querySelectorAll("#esiChoices button").forEach(btn=>btn.onclick=()=>{if(selected){beds[selected].esi=btn.dataset.esi;renderBeds();openBed(selected);}});
+document.getElementById("resetBeds").onclick=()=>{Object.values(beds).forEach(b=>{b.status="available";b.esi=""});renderBeds();};
+document.getElementById("bedSearch").addEventListener("input",renderBeds);renderBeds();
 
 const sections=[...document.querySelectorAll(".slide")],progress=document.getElementById("progress");
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
@@ -500,5 +575,64 @@ function onScroll(){const max=document.documentElement.scrollHeight-window.inner
 addEventListener("scroll",onScroll,{passive:true});onScroll();
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const t=document.querySelector(a.getAttribute("href"));if(t){e.preventDefault();t.scrollIntoView({behavior:"smooth",block:"start"})}}));
 </script>
+
+<style>
+/* Final contrast and alignment fixes */
+.light .kicker,
+.light .accent,
+.light .feature .num { color:#007b78 !important; }
+.light .feature {
+  background:#ffffff !important;
+  border:1px solid #d7e3e9 !important;
+  box-shadow:0 8px 22px rgba(16,40,59,.06);
+}
+.light .feature h3 { color:#10283b !important; }
+.light .feature p { color:#42596b !important; }
+.light .metric {
+  background:#ffffff !important;
+  border:1px solid #d7e3e9 !important;
+  backdrop-filter:none;
+}
+.light .metric strong { color:#087f91 !important; }
+.light .metric span { color:#42596b !important; }
+.light .biz small,
+.light .person span { color:#4b6272 !important; }
+.light .biz p { color:#42596b !important; }
+.light .slide-no { color:#526a79 !important; }
+
+/* Slide 2: use a true aligned vertical stack instead of overlapping absolute cards */
+.problem-visual {
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  align-items:stretch !important;
+  gap:14px !important;
+  height:auto !important;
+  min-height:0 !important;
+  padding:24px !important;
+  overflow:visible !important;
+}
+.problem-visual .alert-card {
+  position:relative !important;
+  inset:auto !important;
+  left:auto !important;
+  right:auto !important;
+  top:auto !important;
+  bottom:auto !important;
+  width:100% !important;
+  transform:none !important;
+  margin:0 !important;
+  padding:18px 20px !important;
+  background:rgba(255,255,255,.12) !important;
+  border:1px solid rgba(255,255,255,.24) !important;
+  color:#ffffff !important;
+}
+.problem-visual .alert-card b { color:#ffffff !important; line-height:1.35; }
+.problem-visual .alert-card .small { color:#eaf4f8 !important; }
+.problem-visual .alert-top { color:#f3fbff !important; gap:12px; }
+@media(max-width:850px){
+  .problem-visual { padding:18px !important; gap:12px !important; }
+}
+</style>
 </body>
 </html>
